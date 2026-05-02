@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Solana</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Wallet Bar -->
+    <div id="wallet-bar">
+      <div id="wallet-info">
+        <span id="wallet-status">🔴 Not Connected</span>
+        <span id="wallet-address"></span>
+        <span id="wallet-balance"></span>
+      </div>
+      <div id="wallet-buttons">
+        <button id="connect-btn" class="btn btn-primary">Connect Wallet</button>
+        <button id="disconnect-btn" class="btn btn-secondary" style="display:none">Disconnect</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+      <!-- Game Panel -->
+      <div id="game-panel">
+        <div id="game-header">
+          <h1>🐦 Flappy Solana</h1>
+          <div id="score-display">
+            <div class="score-box">
+              <span class="score-label">SCORE</span>
+              <span id="current-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">BEST</span>
+              <span id="best-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">SOL EARNED</span>
+              <span id="sol-earned">0.000</span>
+            </div>
+          </div>
+        </div>
+        <div id="game-container"></div>
+        <div id="game-controls">
+          <p id="game-hint">Connect wallet to save scores on-chain · Press SPACE or tap to flap</p>
+          <div id="submit-area" style="display:none">
+            <button id="submit-score-btn" class="btn btn-success" style="display:none">
+              ⛓️ Submit Score On-Chain
+            </button>
+            <span id="tx-status"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Panel -->
+      <div id="leaderboard-panel">
+        <h2>🏆 On-Chain Leaderboard</h2>
+        <div id="network-badge">Solana Devnet</div>
+        <div id="leaderboard-list">
+          <div class="leaderboard-empty">Connect wallet &amp; play to appear here</div>
+        </div>
+        <button id="refresh-lb-btn" class="btn btn-secondary">↻ Refresh</button>
+        <div id="how-it-works">
+          <h3>How It Works</h3>
+          <ul>
+            <li>🎮 Play Flappy Bird</li>
+            <li>🔗 Connect Phantom wallet</li>
+            <li>⛓️ Submit score on-chain (Devnet)</li>
+            <li>🏆 Appear on leaderboard</li>
+            <li>💰 Top scores earn SOL rewards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

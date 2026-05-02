@@ -1,0 +1,9 @@
+services:
+  flappy-solana-dev:
+    name: Flappy Solana Dev Server
+    description: Vite dev server for the Flappy Bird Solana game on port 5173
+    commands:
+      start: cd /workspaces/LiteCoinUltra/flappy-solana && npm run dev -- --host 0.0.0.0 --port 5173
+      ready: curl -sf http://localhost:5173/ > /dev/null
+    triggeredBy:
+      - postDevcontainerStart
